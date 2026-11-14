@@ -10,6 +10,9 @@ interface Props {
   // The user's chosen exercises per day type (see WorkoutSetup); falls back to the app defaults.
   catalog: ExerciseCatalog;
   onAdd: (category: string, exercise: string, weight: number, reps: number) => Promise<void>;
+  // YYYY-MM-DD; defaults to today. When logging an earlier day, "last session" means the one
+  // before that day.
+  date?: string;
 }
 
 const formatDate = (date: string) =>
@@ -58,7 +61,7 @@ function LastSession({
 }
 
 // Pick a day type, pick an exercise from that day's list, log the weight and reps.
-export default function AddSetForm({ catalog, onAdd }: Props) {
+export default function AddSetForm({ catalog, onAdd, date }: Props) {
   const [category, setCategory] = useState<string | null>(null);
   const [exercise, setExercise] = useState('');
   const [weight, setWeight] = useState('');
@@ -78,14 +81,14 @@ export default function AddSetForm({ catalog, onAdd }: Props) {
     let cancelled = false;
     setLastSession(null);
     setLastLoading(true);
-    getLastWorkout(category)
+    getLastWorkout(category, date)
       .then((res) => !cancelled && setLastSession(res))
       .catch(() => !cancelled && setLastSession({ date: null, workouts: [] }))
       .finally(() => !cancelled && setLastLoading(false));
     return () => {
       cancelled = true;
     };
-  }, [category]);
+  }, [category, date]);
 
   // Also how you switch day types later: the grid stays visible and clickable once one is picked.
   // The exercise itself is left unset so the previous-workout box stays hidden until they pick one.

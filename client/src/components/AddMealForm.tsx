@@ -7,10 +7,11 @@ import SavedMealsPicker from './SavedMealsPicker';
 
 interface Props {
   onSaved: () => void;
+  date?: string; // YYYY-MM-DD; defaults to today. Set to log a meal on an earlier day.
 }
 
 // Two steps: describe the meal (or pick a saved one) -> review the estimate and save.
-export default function AddMealForm({ onSaved }: Props) {
+export default function AddMealForm({ onSaved, date }: Props) {
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -39,7 +40,7 @@ export default function AddMealForm({ onSaved }: Props) {
   ) => {
     setBusy(true);
     try {
-      await saveEntry(description, grams, calories, fiber);
+      await saveEntry(description, grams, calories, fiber, date);
       if (saveAsMeal) {
         try {
           await saveMealConfig(saveAsMeal.name, saveAsMeal.tag, description, grams, calories, fiber);

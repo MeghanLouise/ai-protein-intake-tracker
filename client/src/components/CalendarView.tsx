@@ -9,6 +9,7 @@ import {
 } from '../api';
 import type { TodayResponse, WorkoutSet } from '../types';
 import { usePreferences } from '../usePreferences';
+import Button from './Button';
 import DayDetail from './DayDetail';
 import DaySummary from './DaySummary';
 import DisplayToggles from './DisplayToggles';
@@ -19,7 +20,8 @@ import WorkoutEntryList from './WorkoutEntryList';
 
 // A date picker plus that day's totals and log. Reuses the same /api/today endpoint as the
 // tracker, which accepts any date, not only today. Clicking a logged meal or set opens a
-// day-detail view, scoped to the selected date, where that day's log can be edited.
+// day-detail view, scoped to the selected date, where that day's log can be edited and meals or
+// sets that were missed can be added after the fact.
 export default function CalendarView() {
   const [date, setDate] = useState(todayDate());
   const [day, setDay] = useState<TodayResponse | null>(null);
@@ -102,6 +104,11 @@ export default function CalendarView() {
           ) : !error ? (
             <Spinner label={`Loading ${heading}…`} />
           ) : null}
+          {date < todayDate() && (
+            <Button variant="secondary" onClick={() => setEditingDate(date)}>
+              Add meals or workouts
+            </Button>
+          )}
         </section>
       </div>
       <div className="column">

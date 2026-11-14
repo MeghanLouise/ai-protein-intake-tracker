@@ -6,10 +6,13 @@ import {
   getDay,
   getExerciseCatalog,
   getWorkouts,
+  saveWorkout,
   updateEntry,
   updateWorkout,
 } from '../api';
 import type { Entry, ExerciseCatalog, TodayResponse, WorkoutSet } from '../types';
+import AddMealForm from './AddMealForm';
+import AddSetForm from './AddSetForm';
 import Select from './Select';
 import Button from './Button';
 import Spinner from './Spinner';
@@ -237,6 +240,11 @@ export default function DayDetail({ date, onBack }: Props) {
       await deleteWorkout(set.id);
     });
 
+  const addSet = async (category: string, exercise: string, weight: number, reps: number) => {
+    await saveWorkout(category, exercise, weight, reps, date);
+    await refresh();
+  };
+
   const loaded = day && workouts && catalog;
 
   return (
@@ -354,6 +362,9 @@ export default function DayDetail({ date, onBack }: Props) {
               </ul>
             )}
           </section>
+          {/* Retrospective logging: add anything that was missed on this day. */}
+          <AddMealForm date={date} onSaved={refresh} />
+          <AddSetForm catalog={catalog} date={date} onAdd={addSet} />
         </>
       ) : null}
     </div>
