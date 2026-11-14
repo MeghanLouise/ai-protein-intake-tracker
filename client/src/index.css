@@ -963,7 +963,8 @@ button.link:hover:not(:disabled) {
 button.secondary {
   color: var(--espresso);
   background: var(--linen);
-  border: 1px solid var(--sand);
+  /* Outline drawn inside the box (not a border) so it's exactly as tall as the primary button. */
+  box-shadow: inset 0 0 0 1px var(--sand);
 }
 
 button.secondary:hover:not(:disabled) {
@@ -1167,7 +1168,7 @@ button.secondary:hover:not(:disabled) {
 button.google {
   color: var(--on-light);
   background: var(--white);
-  border: 1px solid var(--sand);
+  box-shadow: inset 0 0 0 1px var(--sand);
 }
 
 button.google:hover:not(:disabled) {
